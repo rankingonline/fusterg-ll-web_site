@@ -225,6 +225,78 @@ a:hover {
     border-radius: 4px;
 }
 
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--dark-color);
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.menu-toggle:hover {
+    color: var(--primary-color);
+}
+
+@media (max-width: 992px) {
+    .navbar {
+        padding: 0.75rem 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .navbar-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--white-color);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem 24px;
+        box-shadow: 0 15px 20px rgba(0, 0, 0, 0.05);
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+        transition: clip-path 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .navbar-menu.is-open {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    .navbar-links {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 1.5rem;
+    }
+
+    .navbar-actions {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 1.25rem;
+        margin-top: 0.5rem;
+    }
+
+    .nav-separator {
+        width: 100%;
+        height: 1px;
+    }
+
+    .btn-contact {
+        width: 100%;
+        text-align: center;
+    }
+}
+
 /* =========================================================================
    HERO SECTION
    ========================================================================= */
@@ -381,6 +453,12 @@ a:hover {
 @media (min-width: 768px) {
     .services-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 }
 
@@ -1056,4 +1134,72 @@ a:hover {
     color: var(--primary-700);
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================================================================
+   GLOBAL RESPONSIVE ADJUSTMENTS (Mobiles and small tablets)
+   ========================================================================= */
+@media (max-width: 768px) {
+
+    /* Typographic scaling */
+    .hero h1 {
+        font-size: 2.25rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    h2,
+    .services-header h2,
+    .how-we-work-content h2,
+    .benefits-intro h2,
+    .location-content h2,
+    .faq-header h2,
+    .cta-content h2 {
+        font-size: 1.75rem;
+    }
+
+    h3,
+    .intro-grid-lead .lead-text,
+    .table-title {
+        font-size: 1.25rem;
+    }
+
+    /* Global Section Spacing scaling */
+    .intro-section,
+    .services-section,
+    .how-we-work-section,
+    .benefits-section,
+    .location-section,
+    .faq-section,
+    .contact-section,
+    .final-cta-section {
+        padding: 3.5rem 0;
+    }
+
+    /* Specific fine-tuning */
+    .hero {
+        min-height: 60vh;
+        padding-top: 5rem;
+        padding-bottom: 3rem;
+    }
+
+    .intro-grid {
+        gap: 2rem;
+    }
+
+    .cta-card {
+        padding: 3rem 1.5rem;
+    }
+
+    .cta-highlight {
+        font-size: 1.1rem;
+    }
+
+    .benefits-table th,
+    .benefits-table td {
+        padding: 1rem;
+        font-size: 0.875rem;
+    }
 }
