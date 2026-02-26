@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Color Palette */
+    --primary-color: #C01F48;
+    --dark-color: #141428;
+    --white-color: #FFFFFF;
+
+    /* Typography Colors */
+    --titles-color: #3C3C65;
+    --text-color-light: #F3F4F6;
+    /* Gray 100 */
+    --text-color-muted: #6B7280;
+    /* Gray 500 */
+    --text-color: #374151;
+    /* Gray 700 */
+    --text-color-dark: #111827;
+    /* Gray 900 */
+
+    /* Primary Color Scales (Saturations for hover/states) */
+    --primary-100: #FDECEF;
+    --primary-300: #E5839C;
+    --primary-500: #C01F48;
+    /* Base */
+    --primary-700: #901433;
+    --primary-900: #5D0A1E;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--white-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Typography Base */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--titles-color);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-700);
+}
+
+/* Utilities */
+.text-primary {
+    color: var(--primary-color);
+}
+
+.bg-primary {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.text-dark {
+    color: var(--dark-color);
+}
+
+.bg-dark {
+    background-color: var(--dark-color);
+    color: var(--white-color);
+}
+
+.text-white {
+    color: var(--white-color);
+}
+
+.bg-white {
+    background-color: var(--white-color);
+    color: var(--text-color);
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    /* Formas rectas con algunas curvas suaves */
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-700);
+}
+
+/* Grayscale Image utility - B&W with primary color details conceptually */
+.img-greyscale {
+    filter: grayscale(100%);
+    transition: filter 0.3s ease;
+}
+
+.img-greyscale:hover {
+    filter: grayscale(0%);
+}
+
+/* =========================================================================
+   LAYOUT UTILITIES
+   ========================================================================= */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* =========================================================================
+   HERO SECTION
+   ========================================================================= */
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../../assets/images/hero_bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+/* Overlay para que el texto resalte sobre la imagen en B&N */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(20, 20, 40, 0.7);
+    /* Usa el var(--dark-color) como base */
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 900px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text-color-light);
+    /* Gris muy claro para contraste */
+    margin-bottom: 2.5rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================================================================
+   INTRO SECTION
+   ========================================================================= */
+.intro-section {
+    padding: 6rem 0;
+}
+
+.intro-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+@media (min-width: 900px) {
+    .intro-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 5rem;
+        align-items: start;
+    }
+}
+
+.intro-grid-lead .lead-text {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--titles-color);
+    line-height: 1.6;
+    margin-bottom: 0;
+    /* Remove bottom margin in grid since body text is on the side */
+}
+
+@media (max-width: 899px) {
+    .intro-grid-lead .lead-text {
+        margin-bottom: 1rem;
+        /* Add margin on mobile layout */
+    }
+}
+
+.intro-grid-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.intro-grid-body p {
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+.intro-grid-body p:last-child {
+    margin-bottom: 0;
+}
