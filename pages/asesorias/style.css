@@ -398,6 +398,141 @@ a:hover {
 }
 
 /* =========================================================================
+   BENEFITS SECTION
+   ========================================================================= */
+.benefits-section {
+    padding: 6rem 0;
+}
+
+.benefits-intro {
+    max-width: 800px;
+    margin: 0 auto 4rem;
+}
+
+.benefits-intro h2 {
+    font-size: 2.25rem;
+    color: var(--titles-color);
+    margin-bottom: 2rem;
+}
+
+.benefits-text p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+}
+
+.benefits-table-container {
+    margin-bottom: 4rem;
+}
+
+.table-title {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+    color: var(--titles-color);
+}
+
+.table-responsive {
+    overflow-x: auto;
+    background-color: var(--white-color);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.benefits-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.benefits-table th,
+.benefits-table td {
+    padding: 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--text-color-light);
+}
+
+.benefits-table th {
+    background-color: var(--dark-color);
+    color: var(--white-color);
+    font-weight: 600;
+    font-size: 1.125rem;
+}
+
+.benefits-table th:first-child,
+.benefits-table td:first-child {
+    width: 40%;
+}
+
+.benefits-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.benefits-table tbody tr:hover {
+    background-color: var(--text-color-light);
+}
+
+.benefits-cta {
+    font-size: 1.25rem;
+}
+
+.cta-link {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* =========================================================================
+   LOCATION SECTION
+   ========================================================================= */
+.location-section {
+    padding: 6rem 0;
+}
+
+.location-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+@media (min-width: 900px) {
+    .location-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+    }
+}
+
+.location-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.location-content h2 {
+    font-size: 2.25rem;
+    color: var(--white-color);
+    margin-bottom: 2rem;
+}
+
+.location-content p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--text-color-light);
+    /* Or var(--white-color), but text-light is a slightly off-white that's pleasant */
+}
+
+.location-map-wrapper {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.location-map-wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 450px;
+}
+
+/* =========================================================================
    CONTACT SECTION
    ========================================================================= */
 .contact-section {
